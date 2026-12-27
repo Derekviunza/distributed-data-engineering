@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "distributed-data-engineering"
+version = "0.1.0"
+description = "Apache Spark, Hadoop/Parquet & Delta Lake Distributed Systems Benchmarks, Skew Mitigation, and Cluster Sizing Toolkit"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.9"
+authors = [{name = "Derick Viunza Imbati"}]
+keywords = ["apache-spark", "pyspark", "hadoop", "delta-lake", "parquet", "big-data", "data-engineering", "databricks"]
+dependencies = []
+
+[project.optional-dependencies]
+parquet = ["pyarrow>=14.0.0"]
+spark = ["pyspark>=3.5.0"]
+
+[project.scripts]
+dist-de = "distributed_de.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
